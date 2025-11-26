@@ -376,6 +376,38 @@ void generateStatement()
     printf(ANSI_YELLOW "----------------------------------------------\n" ANSI_RESET);
 }
 
+/* Update username */
+void updateUsername()
+{
+    if (loggedInUserIndex < 0)
+        return;
+    char newUsername[50];
+    printf(ANSI_GREEN "Enter new username: " ANSI_RESET);
+    scanf("%s", newUsername);
+    while (getchar() != '\n')
+        ;
+    /* Check if new username already exists */
+    for (int i = 0; i < userCount; ++i)
+    {
+        if (i != loggedInUserIndex && strcmp(users[i].username, newUsername) == 0)
+        {
+            printf(ANSI_RED "Username already taken. Try another.\n" ANSI_RESET);
+            return;
+        }
+    }
+    /* Check if new username is the same as current */
+    if (strcmp(users[loggedInUserIndex].username, newUsername) == 0)
+    {
+        printf(ANSI_YELLOW "This is already your current username.\n" ANSI_RESET);
+        return;
+    }
+    char oldUsername[50];
+    strncpy(oldUsername, users[loggedInUserIndex].username, sizeof(oldUsername) - 1);
+    strncpy(users[loggedInUserIndex].username, newUsername, sizeof(users[loggedInUserIndex].username) - 1);
+    saveUsers();
+    printf(ANSI_GREEN "Username updated successfully from '%s' to '%s'!\n" ANSI_RESET, oldUsername, newUsername);
+}
+
 /* --- UI Functions --- */
 void print_banner()
 {
@@ -396,6 +428,7 @@ void print_menu(int logged_in)
         printf(ANSI_BOLD ANSI_BLUE "5. " ANSI_RESET "💳 Check Balance\n");
         printf(ANSI_BOLD ANSI_BLUE "6. " ANSI_RESET "📊 Generate Statement\n");
         printf(ANSI_BOLD ANSI_BLUE "7. " ANSI_RESET "🚪 Logout\n");
+        printf(ANSI_BOLD ANSI_BLUE "9. " ANSI_RESET "✏️ Update Username\n");
         printf(ANSI_BOLD ANSI_RED "8. " ANSI_RESET "❌ Exit\n");
         printf(ANSI_YELLOW "═══════════════════════════════════════════════════════════\n" ANSI_RESET);
     }
@@ -454,6 +487,11 @@ int main()
                 loggedInUserIndex = -1;
                 printf(ANSI_GREEN "Logged out successfully!\n" ANSI_RESET);
                 break;
+
+            case 9:
+                updateUsername();
+                break;
+
             case 8:
                 running = 0;
                 break;
