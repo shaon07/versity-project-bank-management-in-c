@@ -408,6 +408,23 @@ void updateUsername()
     printf(ANSI_GREEN "Username updated successfully from '%s' to '%s'!\n" ANSI_RESET, oldUsername, newUsername);
 }
 
+/* Show current user details */
+void showUserDetails()
+{
+    if (loggedInUserIndex < 0)
+        return;
+    User *user = &users[loggedInUserIndex];
+    printf(ANSI_CYAN "\n");
+    printf(ANSI_BOLD ANSI_CYAN "╔════════════════════════════════════════╗\n" ANSI_RESET);
+    printf(ANSI_BOLD ANSI_CYAN "║" ANSI_RESET ANSI_BOLD ANSI_YELLOW "     USER PROFILE DETAILS" ANSI_BOLD ANSI_CYAN "          ║\n" ANSI_RESET);
+    printf(ANSI_BOLD ANSI_CYAN "╠═════════════════════════════════════════╣\n" ANSI_RESET);
+    printf(ANSI_BOLD ANSI_CYAN "║" ANSI_RESET " User ID        :   " ANSI_BOLD ANSI_GREEN "%d" ANSI_BOLD ANSI_CYAN "%*s║\n" ANSI_RESET, user->id, 20, "");
+    printf(ANSI_BOLD ANSI_CYAN "║" ANSI_RESET " Username       :    " ANSI_BOLD ANSI_GREEN "%s" ANSI_BOLD ANSI_CYAN "%*s║\n" ANSI_RESET, user->username, (int)(20 - strlen(user->username)), "");
+    printf(ANSI_BOLD ANSI_CYAN "║" ANSI_RESET " Account Balance:" ANSI_BOLD ANSI_GREEN "$%.2f" ANSI_BOLD ANSI_CYAN "%*s║\n" ANSI_RESET, user->balance, 15, "");
+    printf(ANSI_BOLD ANSI_CYAN "╚═════════════════════════════════════════╝\n" ANSI_RESET);
+    printf(ANSI_CYAN "\n" ANSI_RESET);
+}
+
 /* --- UI Functions --- */
 void print_banner()
 {
@@ -427,8 +444,9 @@ void print_menu(int logged_in)
         printf(ANSI_BOLD ANSI_BLUE "4. " ANSI_RESET "💸 Withdraw\n");
         printf(ANSI_BOLD ANSI_BLUE "5. " ANSI_RESET "💳 Check Balance\n");
         printf(ANSI_BOLD ANSI_BLUE "6. " ANSI_RESET "📊 Generate Statement\n");
-        printf(ANSI_BOLD ANSI_BLUE "7. " ANSI_RESET "🚪 Logout\n");
         printf(ANSI_BOLD ANSI_BLUE "9. " ANSI_RESET "✏️ Update Username\n");
+        printf(ANSI_BOLD ANSI_BLUE "10. " ANSI_RESET "👁️ View User Details\n");
+        printf(ANSI_BOLD ANSI_BLUE "7. " ANSI_RESET "🚪 Logout\n");
         printf(ANSI_BOLD ANSI_RED "8. " ANSI_RESET "❌ Exit\n");
         printf(ANSI_YELLOW "═══════════════════════════════════════════════════════════\n" ANSI_RESET);
     }
@@ -483,13 +501,15 @@ int main()
             case 6:
                 generateStatement();
                 break;
+            case 9:
+                updateUsername();
+                break;
+            case 10:
+                showUserDetails();
+                break;
             case 7:
                 loggedInUserIndex = -1;
                 printf(ANSI_GREEN "Logged out successfully!\n" ANSI_RESET);
-                break;
-
-            case 9:
-                updateUsername();
                 break;
 
             case 8:
