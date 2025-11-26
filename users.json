@@ -1,0 +1,7 @@
+[
+ { "id": 1 , "username": "shaon" , "password": "1234" , "balance": 67997.00 },
+ { "id": 2 , "username": "bob" , "password": "1234" , "balance": 0.00 },
+ { "id": 3 , "username": "emon" , "password": "1234" , "balance": 46000.00 },
+ { "id": 4 , "username": "mithun" , "password": "1234" , "balance": 47000.00 },
+ { "id": 5 , "username": "test01" , "password": "password" , "balance": 5000.00 }
+]

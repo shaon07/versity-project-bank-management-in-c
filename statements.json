@@ -1,0 +1,15 @@
+[
+ { "userId": 1 , "type": "deposit" , "amount": 6000.00 , "date": "2025-10-19" , "time": "08:53 PM" },
+ { "userId": 1 , "type": "withdraw" , "amount": 2000.00 , "date": "2025-10-19" , "time": "08:53 PM" },
+ { "userId": 1 , "type": "withdraw" , "amount": 3.00 , "date": "2025-10-19" , "time": "09:03 PM" },
+ { "userId": 1 , "type": "deposit" , "amount": 60000.00 , "date": "2025-10-19" , "time": "09:16 PM" },
+ { "userId": 3 , "type": "deposit" , "amount": 50000.00 , "date": "2025-10-20" , "time": "10:53 PM" },
+ { "userId": 3 , "type": "withdraw" , "amount": 4000.00 , "date": "2025-10-20" , "time": "10:53 PM" },
+ { "userId": 1 , "type": "deposit" , "amount": 5000.00 , "date": "2025-11-11" , "time": "11:10 PM" },
+ { "userId": 1 , "type": "withdraw" , "amount": 1000.00 , "date": "2025-11-11" , "time": "11:11 PM" },
+ { "userId": 4 , "type": "deposit" , "amount": 50000.00 , "date": "2025-11-11" , "time": "11:13 PM" },
+ { "userId": 4 , "type": "withdraw" , "amount": 3000.00 , "date": "2025-11-11" , "time": "11:13 PM" },
+ { "userId": 1 , "type": "deposit" , "amount": 100.00 , "date": "2025-11-11" , "time": "11:26 PM" },
+ { "userId": 1 , "type": "withdraw" , "amount": 100.00 , "date": "2025-11-11" , "time": "11:26 PM" },
+ { "userId": 5 , "type": "deposit" , "amount": 5000.00 , "date": "2025-11-12" , "time": "10:10 PM" }
+]
