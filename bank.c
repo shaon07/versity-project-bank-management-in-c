@@ -381,6 +381,7 @@ void updateUsername()
 {
     if (loggedInUserIndex < 0)
         return;
+
     char newUsername[50];
     printf(ANSI_GREEN "Enter new username: " ANSI_RESET);
     scanf("%s", newUsername);
@@ -395,12 +396,14 @@ void updateUsername()
             return;
         }
     }
+
     /* Check if new username is the same as current */
     if (strcmp(users[loggedInUserIndex].username, newUsername) == 0)
     {
         printf(ANSI_YELLOW "This is already your current username.\n" ANSI_RESET);
         return;
     }
+
     char oldUsername[50];
     strncpy(oldUsername, users[loggedInUserIndex].username, sizeof(oldUsername) - 1);
     strncpy(users[loggedInUserIndex].username, newUsername, sizeof(users[loggedInUserIndex].username) - 1);
@@ -413,14 +416,14 @@ void showUserDetails()
 {
     if (loggedInUserIndex < 0)
         return;
-    User *user = &users[loggedInUserIndex];
+    User user = users[loggedInUserIndex];
     printf(ANSI_CYAN "\n");
     printf(ANSI_BOLD ANSI_CYAN "╔════════════════════════════════════════╗\n" ANSI_RESET);
     printf(ANSI_BOLD ANSI_CYAN "║" ANSI_RESET ANSI_BOLD ANSI_YELLOW "     USER PROFILE DETAILS" ANSI_BOLD ANSI_CYAN "          ║\n" ANSI_RESET);
     printf(ANSI_BOLD ANSI_CYAN "╠═════════════════════════════════════════╣\n" ANSI_RESET);
-    printf(ANSI_BOLD ANSI_CYAN "║" ANSI_RESET " User ID        :   " ANSI_BOLD ANSI_GREEN "%d" ANSI_BOLD ANSI_CYAN "%*s║\n" ANSI_RESET, user->id, 20, "");
-    printf(ANSI_BOLD ANSI_CYAN "║" ANSI_RESET " Username       :    " ANSI_BOLD ANSI_GREEN "%s" ANSI_BOLD ANSI_CYAN "%*s║\n" ANSI_RESET, user->username, (int)(20 - strlen(user->username)), "");
-    printf(ANSI_BOLD ANSI_CYAN "║" ANSI_RESET " Account Balance:" ANSI_BOLD ANSI_GREEN "$%.2f" ANSI_BOLD ANSI_CYAN "%*s║\n" ANSI_RESET, user->balance, 15, "");
+    printf(ANSI_BOLD ANSI_CYAN "║" ANSI_RESET " User ID        :   " ANSI_BOLD ANSI_GREEN "%d" ANSI_BOLD ANSI_CYAN "%*s║\n" ANSI_RESET, user.id, 20, "");
+    printf(ANSI_BOLD ANSI_CYAN "║" ANSI_RESET " Username       :    " ANSI_BOLD ANSI_GREEN "%s" ANSI_BOLD ANSI_CYAN "%*s║\n" ANSI_RESET, user.username, (int)(20 - strlen(user.username)), "");
+    printf(ANSI_BOLD ANSI_CYAN "║" ANSI_RESET " Account Balance:" ANSI_BOLD ANSI_GREEN "$%.2f" ANSI_BOLD ANSI_CYAN "%*s║\n" ANSI_RESET, user.balance, 15, "");
     printf(ANSI_BOLD ANSI_CYAN "╚═════════════════════════════════════════╝\n" ANSI_RESET);
     printf(ANSI_CYAN "\n" ANSI_RESET);
 }
